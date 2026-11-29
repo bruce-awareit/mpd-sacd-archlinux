@@ -10,7 +10,7 @@
 
 pkgname=mpd-sacd-ArchLinux
 programname=mpd
-pkgver=0.25.g3ef1697
+pkgver=0.25.g7f05f93
 pkgrel=1
 pkgdesc="Flexible, powerful, server-side application for playing music"
 arch=(x86_64 ARM64)
@@ -151,7 +151,7 @@ build() {
     -D zzip=enabled
     -D b_ndebug=true
     -D sacdiso=true
-    -D dvdaiso=true # turn on again.
+    -D dvdaiso=false # turn off again.
     -D vgmstream=disabled
     -D psgplay=disabled
   )

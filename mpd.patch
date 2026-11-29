@@ -227,6 +227,21 @@ diff '--exclude=.git' '--exclude=.github' --unified --recursive --text old.MPD-m
  
  #include <cassert>
  #include <cstring>
+diff '--exclude=.git' '--exclude=.github' --unified --recursive --text old.MPD-master/src/lib/sacdiso/libdstdec/binding/std_semaphore.h new.MPD-master/src/lib/sacdiso/libdstdec/binding/std_semaphore.h
+--- old.MPD-master/src/lib/sacdiso/libdstdec/binding/std_semaphore.h	2026-06-19 16:16:25.000000000 +0800
++++ new.MPD-master/src/lib/sacdiso/libdstdec/binding/std_semaphore.h	2026-11-29 17:03:03.000000000 +0800
+@@ -1,9 +1,9 @@
+ #pragma once
+ 
+-#if ((defined(__GNUC__) && __GNUC__ < 16) || !defined(__GNUC__)) && __cplusplus >= 202002L
++#if __cplusplus >= 202002L
+ 
+ #include <semaphore>
+-using semaphore_t = std::binary_semaphore;
++using semaphore_t = std::counting_semaphore<>;
+ 
+ #else
+ 
 diff '--exclude=.git' '--exclude=.github' --unified --recursive --text old.MPD-master/src/lib/sacdiso/meson.build new.MPD-master/src/lib/sacdiso/meson.build
 --- old.MPD-master/src/lib/sacdiso/meson.build	2026-06-19 16:16:25.000000000 +0800
 +++ new.MPD-master/src/lib/sacdiso/meson.build	2026-06-19 19:58:05.703758435 +0800
@@ -429,4 +444,3 @@ diff '--exclude=.git' '--exclude=.github' --unified --recursive --text old.MPD-m
 +#endif
  
  #include <cassert>
- 
